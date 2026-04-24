@@ -1,0 +1,21 @@
+{% extends 'main.html' %}
+{% block content %}
+
+<h1>{{ author.name }} books</h1>
+
+<div class="book-grid">
+    {% for book in books %}
+        <div class="book-card">
+            <div class="book-cover">
+                {{ book.title }}
+            </div>
+            <p>{{ book.category }}</p>
+        </div>
+    {% empty %}
+        <p>Bu muallifda kitob yo‘q</p>
+    {% endfor %}
+</div>
+
+<a href="{% url 'book-category' %}">Back</a>
+
+{% endblock %}

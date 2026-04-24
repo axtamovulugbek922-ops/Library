@@ -1,0 +1,116 @@
+{% extends 'main.html' %}
+{% block content %}
+
+<style>
+    body {
+        background: #f4f7ff;
+    }
+
+    h1 {
+        text-align: center;
+        color: #1e3a8a;
+        margin-top: 30px;
+        font-size: 32px;
+    }
+
+    .form-container {
+        max-width: 600px;
+        margin: 40px auto;
+        background: #ffffff;
+        padding: 25px;
+        border-radius: 16px;
+        box-shadow: 0 10px 25px rgba(30, 58, 138, 0.15);
+        border-top: 4px solid #3b82f6;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    form p {
+        margin: 0;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid #d1d5db;
+        outline: none;
+        transition: 0.3s;
+        font-size: 14px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+    }
+
+    button {
+        padding: 12px;
+        background: linear-gradient(135deg, #3b82f6, #1e3a8a);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+        font-weight: bold;
+    }
+
+    button:hover {
+        transform: translateY(-2px);
+        opacity: 0.9;
+    }
+
+    .subtitle {
+        text-align: center;
+        color: #6b7280;
+        margin-bottom: 20px;
+    }
+
+    .bottom-link {
+        text-align: center;
+        margin-top: 15px;
+    }
+
+    .bottom-link a {
+        text-decoration: none;
+        color: #3b82f6;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .bottom-link a:hover {
+        color: #1e3a8a;
+    }
+</style>
+
+<h1>✍️ Create Author</h1>
+
+<div class="form-container">
+
+    <div class="subtitle">
+        Muallif ma'lumotlarini kiriting
+    </div>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {{ author.as_p }}
+
+        <button type="submit">
+            🚀 SUBMIT
+        </button>
+    </form>
+
+    <!-- FIXED LINK SECTION -->
+    <div class="bottom-link">
+        <a href="{% url 'create-book' %}">📚 Kitob qo‘shishga o‘tish</a>
+    </div>
+
+</div>
+
+{% endblock %}
